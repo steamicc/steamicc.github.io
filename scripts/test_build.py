@@ -27,7 +27,7 @@ class TestBuildSite(unittest.TestCase):
 
     def test_detecte_icone_inconnue(self) -> None:
         copie = copy.deepcopy(self.data)
-        copie["fonctionnalites"]["cartes"][0]["icone"] = "inconnue"
+        copie["hero"]["points_cles"][0]["icone"] = "inconnue"
         erreurs = build.valider_contenu(copie)
         self.assertTrue(any("inconnue" in err for err in erreurs))
 
@@ -45,7 +45,7 @@ class TestBuildSite(unittest.TestCase):
             index = (dist / "index.html").read_text(encoding="utf-8")
             conf = (dist / "confidentialite" / "index.html").read_text(encoding="utf-8")
 
-            self.assertIn("STeaMi", index)
+            self.assertIn("STeaMi !", index)
             self.assertIn("https://wiki.steami.cc/", index)
             self.assertIn("https://wiki.labaixbidouille.com/projets/inovmicro-exao", index)
             self.assertNotIn("wixstatic.com", index)

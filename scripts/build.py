@@ -5,7 +5,7 @@ Lit data/contenu.json et produit le site prêt à déployer dans dist/ :
   - dist/index.html
   - dist/confidentialite/index.html
   - dist/assets/...
-  - dist/CNAME
+  - dist/CNAME (si présent à la racine)
   - dist/.nojekyll
 """
 
@@ -19,76 +19,30 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 FICHIER_CONTENU = RACINE / "data" / "contenu.json"
-DOSSIER_ASSETS = RACINE / "assets"
-FICHIER_CNAME = RACINE / "CNAME"
 DOSSIER_DIST = RACINE / "dist"
 
-ACCENTS_VALIDES = {"jaune", "vert", "rose", "corail"}
-
-ICONES_SVG: dict[str, str] = {
+ICONES_HERO: dict[str, str] = {
     "capteurs": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+        '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="2"/>'
-        '<path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/>'
-        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>'
+        '<circle cx="14" cy="14" r="2.5" fill="currentColor"/>'
+        '<path d="M9.8 9.8a6 6 0 0 0 0 8.4m8.4 0a6 6 0 0 0 0-8.4"/>'
+        '<path d="M6.8 6.8a10.2 10.2 0 0 0 0 14.4m14.4 0a10.2 10.2 0 0 0 0-14.4"/>'
         "</svg>"
     ),
-    "ecran": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<circle cx="12" cy="12" r="9"/>'
-        '<path d="M8 14s1.5 2 4 2 4-2 4-2"/>'
-        '<line x1="9" y1="9" x2="9.01" y2="9"/>'
-        '<line x1="15" y1="9" x2="15.01" y2="9"/>'
+    "ouvert": (
+        '<svg viewBox="0 0 28 28" fill="none" aria-hidden="true">'
+        '<path d="M14 3a11 11 0 1 0 3.7 21.35l-2.3-6.25a4.5 4.5 0 1 1-2.8 0l-2.3 6.25A11 11 0 0 0 14 3Z" '
+        'fill="currentColor"/>'
         "</svg>"
     ),
-    "connecteurs": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    "multi": (
+        '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<path d="M12 22v-5"/>'
-        '<path d="M9 8V2"/>'
-        '<path d="M15 8V2"/>'
-        '<path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>'
-        "</svg>"
-    ),
-    "bluetooth": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/>'
-        "</svg>"
-    ),
-    "usb": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<polyline points="16 18 22 12 16 6"/>'
-        '<polyline points="8 6 2 12 8 18"/>'
-        "</svg>"
-    ),
-    "batterie": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<rect x="2" y="7" width="16" height="10" rx="2" ry="2"/>'
-        '<line x1="22" y1="11" x2="22" y2="13"/>'
-        '<path d="M10 9l-2 3h4l-2 3"/>'
-        "</svg>"
-    ),
-    "boutons": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<rect x="2" y="6" width="20" height="12" rx="4"/>'
-        '<path d="M6 12h4"/>'
-        '<path d="M8 10v4"/>'
-        '<circle cx="15" cy="13" r="1"/>'
-        '<circle cx="17" cy="11" r="1"/>'
-        "</svg>"
-    ),
-    "son": (
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>'
-        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>'
-        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+        '<rect x="4" y="4" width="20" height="20" rx="3"/>'
+        '<path d="M10 11l-3 3 3 3"/>'
+        '<path d="M18 11l3 3-3 3"/>'
+        '<line x1="15" y1="9" x2="13" y2="19"/>'
         "</svg>"
     ),
 }
@@ -107,7 +61,7 @@ def attributs_lien(url: str) -> str:
 
 
 def valider_contenu(data: dict, racine: Path = RACINE) -> list[str]:
-    """Vérifie la structure de contenu.json et l'existence des fichiers référencés."""
+    """Vérifie la structure de contenu.json et l'existence des images référencées."""
     erreurs: list[str] = []
     sections_requises = [
         "site",
@@ -133,24 +87,20 @@ def valider_contenu(data: dict, racine: Path = RACINE) -> list[str]:
         data["site"]["favicon"],
         data["site"]["image_partage"],
         data["hero"]["image"],
-        *[p["image"] for p in data["la_carte"]["photos"]],
+        data["la_carte"]["illustration"],
+        *[c["image"] for c in data["fonctionnalites"]["cartes"]],
         *[env["logo"] for env in data["programmation"]["environnements"]],
         *[p["logo"] for p in data["projets"]["liste"]],
+        data["tester"]["illustration"],
         *[f["logo"] for f in data["pied_de_page"]["financeurs"]],
     ]
     for rel in images_a_verifier:
         if not (racine / rel).is_file():
             erreurs.append(f"Image introuvable : {rel}")
 
-    for pastille in data["hero"]["pastilles"]:
-        if pastille["accent"] not in ACCENTS_VALIDES:
-            erreurs.append(f"Accent invalide dans hero.pastilles : {pastille['accent']}")
-
-    for carte in data["fonctionnalites"]["cartes"]:
-        if carte["icone"] not in ICONES_SVG:
-            erreurs.append(f"Icône inconnue dans fonctionnalites.cartes : {carte['icone']}")
-        if carte["accent"] not in ACCENTS_VALIDES:
-            erreurs.append(f"Accent invalide dans fonctionnalites.cartes : {carte['accent']}")
+    for pt in data["hero"]["points_cles"]:
+        if pt["icone"] not in ICONES_HERO:
+            erreurs.append(f"Icône inconnue dans hero.points_cles : {pt['icone']}")
 
     return erreurs
 
@@ -158,7 +108,7 @@ def valider_contenu(data: dict, racine: Path = RACINE) -> list[str]:
 def rendre_entete(data: dict, prefixe: str) -> str:
     site = data["site"]
     nav = data["navigation"]
-    accueil = f"{prefixe}index.html" if prefixe else "./"
+    accueil = f"{prefixe}index.html" if prefixe else "#haut"
 
     liens_html = []
     liens_mobile = []
@@ -171,21 +121,20 @@ def rendre_entete(data: dict, prefixe: str) -> str:
 
     action = nav["action"]
     liens_mobile.append(
-        f'          <a class="bouton bouton-accent bouton-petit" {attributs_lien(action["lien"])}>'
+        f'          <a class="bouton-steami" {attributs_lien(action["lien"])}>'
         f'{e(action["libelle"])}</a>'
     )
 
     return f"""  <header class="entete">
     <div class="conteneur entete-interieur">
-      <a class="marque" href="{e(accueil)}">
-        <img src="{e(prefixe + site['logo'])}" alt="Logo {e(site['nom'])}" width="38" height="38">
-        <span>{e(site['nom'])}</span>
+      <a class="marque" href="{e(accueil)}" aria-label="Accueil {e(site['nom'])}">
+        <img src="{e(prefixe + site['logo'])}" alt="Logo {e(site['nom'])}" width="54" height="54">
       </a>
       <nav class="nav-bureau" aria-label="Navigation principale">
         <ul class="nav-liens">
 {chr(10).join(liens_html)}
         </ul>
-        <a class="bouton bouton-accent bouton-petit" {attributs_lien(action['lien'])}>{e(action['libelle'])}</a>
+        <a class="bouton-steami" {attributs_lien(action['lien'])}>{e(action['libelle'])}</a>
       </nav>
       <details class="menu-mobile">
         <summary aria-label="Ouvrir le menu">Menu</summary>
@@ -212,20 +161,19 @@ def rendre_pied_de_page(data: dict, prefixe: str) -> str:
     )
 
     return f"""  <footer class="pied-de-page" id="contact">
-    <div class="conteneur">
-      <div class="pied-grille">
+    <div class="conteneur pied-corps">
+      <div class="pied-marque">
+        <img src="{e(prefixe + site['logo'])}" alt="Logo {e(site['nom'])}" width="52" height="52" loading="lazy">
         <div>
-          <div class="pied-marque">
-            <img src="{e(prefixe + site['logo'])}" alt="Logo {e(site['nom'])}" width="36" height="36" loading="lazy">
-            <span>{e(site['nom'])}</span>
-          </div>
-          <p class="pied-slogan">{e(site['slogan'])}</p>
-          <p class="pied-financement">{e(pied['financement'])}</p>
+          <div class="pied-marque-nom">{e(site['nom'])}</div>
+          <div class="pied-marque-slogan">{e(site['slogan'])}</div>
         </div>
+      </div>
+      <div class="pied-grille">
         <div class="pied-colonne">
           <h3>{e(pied['contact_titre'])}</h3>
-          <p>{e(pied['contact_intro'])}</p>
-          <p><a href="mailto:{e(pied['email'])}">{e(pied['email'])}</a></p>
+          <p>{e(pied['contact_intro'])}<br><a href="mailto:{e(pied['email'])}">{e(pied['email'])}</a></p>
+          <p class="pied-financement">{e(pied['financement'])}</p>
         </div>
         <div class="pied-colonne">
           <h3>{e(pied['documentation_titre'])}</h3>
@@ -237,12 +185,15 @@ def rendre_pied_de_page(data: dict, prefixe: str) -> str:
       <div class="financeurs-bandeau" aria-label="Partenaires et financeurs">
 {financeurs}
       </div>
-      <div class="pied-bas">
-        <span>{e(pied['copyright'])}</span>
-        <a href="{e(lien_conf)}">{e(data['confidentialite']['titre'])}</a>
-      </div>
     </div>
-  </footer>"""
+    <div class="pied-copyright">
+      <span>{e(pied['copyright'])} -</span>
+      <a href="{e(lien_conf)}">{e(data['confidentialite']['titre'])}</a>
+    </div>
+  </footer>
+  <a class="retour-haut" href="#haut" aria-label="Revenir en haut de la page">
+    <span class="retour-haut-carre" aria-hidden="true">&#9650;</span>
+  </a>"""
 
 
 def rendre_layout(
@@ -284,7 +235,7 @@ def rendre_layout(
   <meta name="twitter:image" content="{e(og_image)}">{verif}
   <link rel="stylesheet" href="{e(prefixe)}assets/css/style.css">
 </head>
-<body>
+<body id="haut">
   <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 {rendre_entete(data, prefixe)}
   <main id="contenu">
@@ -305,26 +256,19 @@ def rendre_accueil(data: dict) -> str:
     projets = data["projets"]
     tester = data["tester"]
 
-    pastilles = "\n".join(
-        f'          <li class="pastille pastille-{e(p["accent"])}">{e(p["texte"])}</li>'
-        for p in hero["pastilles"]
-    )
-    actions = "\n".join(
-        f'          <a class="bouton bouton-{e(a["style"])}" {attributs_lien(a["lien"])}>{e(a["libelle"])}</a>'
-        for a in hero["actions"]
+    slogan_lignes = "\n".join(f"            <span>{e(ligne)}</span>" for ligne in hero["slogan_lignes"])
+    points_cles = "\n".join(
+        f"""            <li class="hero-point">
+              <span class="hero-point-icone">{ICONES_HERO[pt['icone']]}</span>
+              <span>{e(pt['texte'])}</span>
+            </li>"""
+        for pt in hero["points_cles"]
     )
     paragraphes_carte = "\n".join(f"          <p>{e(p)}</p>" for p in la_carte["paragraphes"])
-    photos_carte = "\n".join(
-        f"""          <figure class="photo-figure">
-            <img src="{e(ph['image'])}" alt="{e(ph['alt'])}" loading="lazy">
-            <figcaption>{e(ph['legende'])}</figcaption>
-          </figure>"""
-        for ph in la_carte["photos"]
-    )
     cartes_fonc = "\n".join(
         f"""        <article class="carte-fonctionnalite">
-          <div class="icone-badge accent-{e(c['accent'])}">
-            {ICONES_SVG[c['icone']]}
+          <div class="vignette-encadree">
+            <img src="{e(c['image'])}" alt="{e(c['image_alt'])}" loading="lazy">
           </div>
           <h3>{e(c['titre'])}</h3>
           <p class="sous-titre">{e(c['sous_titre'])}</p>
@@ -333,11 +277,13 @@ def rendre_accueil(data: dict) -> str:
         for c in fonc["cartes"]
     )
     cartes_prog = "\n".join(
-        f"""        <article class="carte-environnement">
-          <img src="{e(env['logo'])}" alt="{e(env['titre'])}" loading="lazy">
+        f"""        <article class="colonne-environnement">
           <h3>{e(env['titre'])}</h3>
+          <div class="colonne-environnement-logo">
+            <img src="{e(env['logo'])}" alt="{e(env['bouton'])}" loading="lazy">
+          </div>
           <p>{e(env['description'])}</p>
-          <a class="bouton bouton-secondaire bouton-petit" {attributs_lien(env['lien'])}>{e(env['bouton'])}</a>
+          <a class="bouton-steami" {attributs_lien(env['lien'])}>{e(env['bouton'])}</a>
         </article>"""
         for env in prog["environnements"]
     )
@@ -350,79 +296,71 @@ def rendre_accueil(data: dict) -> str:
     )
     cartes_projets = "\n".join(
         f"""        <article class="carte-projet">
-          <div class="projet-logo-cadre">
+          <div class="projet-vignette">
             <img src="{e(pr['logo'])}" alt="{e(pr['nom'])}" loading="lazy">
           </div>
           <h3>{e(pr['nom'])}</h3>
           <p>{e(pr['description'])}</p>
-          <a class="bouton bouton-secondaire bouton-petit" {attributs_lien(pr['lien'])}>En savoir plus</a>
+          <a class="bouton-steami bouton-plein" {attributs_lien(pr['lien'])}>En savoir plus</a>
         </article>"""
         for pr in projets["liste"]
     )
 
     main = f"""    <section class="hero">
       <div class="conteneur hero-grille">
-        <div>
-          <p class="hero-surtitre">{e(hero['sur_titre'])}</p>
+        <div class="hero-texte">
           <h1>{e(hero['titre'])}</h1>
+          <p class="hero-slogan">
+{slogan_lignes}
+          </p>
           <p class="hero-soustitre">{e(hero['sous_titre'])}</p>
-          <ul class="pastilles">
-{pastilles}
+          <ul class="hero-points">
+{points_cles}
           </ul>
-          <div class="hero-actions">
-{actions}
-          </div>
         </div>
         <div class="hero-visuel">
-          <img src="{e(hero['image'])}" alt="{e(hero['image_alt'])}" width="420" height="420">
+          <img src="{e(hero['image'])}" alt="{e(hero['image_alt'])}">
         </div>
       </div>
     </section>
 
-    <section class="section" id="la-carte">
-      <div class="conteneur carte-grille">
-        <div class="carte-texte">
-          <div class="section-entete">
-            <h2>{e(la_carte['titre'])}</h2>
-          </div>
+    <section class="section-bonjour" id="la-carte">
+      <div class="conteneur bonjour-grille">
+        <div class="bonjour-visuel">
+          <img src="{e(la_carte['illustration'])}" alt="{e(la_carte['illustration_alt'])}" loading="lazy">
+        </div>
+        <div class="bonjour-texte">
+          <h2>{e(la_carte['titre'])}</h2>
 {paragraphes_carte}
-          <p class="carte-accroche">{e(la_carte['accroche'])}</p>
-        </div>
-        <div class="photos-carte">
-{photos_carte}
+          <p class="bonjour-accroche">{e(la_carte['accroche'])}</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-alternee" id="fonctionnalites">
+    <section class="section-fonctionnalites" id="fonctionnalites">
       <div class="conteneur">
-        <div class="section-entete">
-          <h2>{e(fonc['titre'])}</h2>
-          <p>{e(fonc['sous_titre'])}</p>
-        </div>
+        <h2>{e(fonc['titre'])}</h2>
         <div class="grille-fonctionnalites">
 {cartes_fonc}
         </div>
       </div>
     </section>
 
-    <section class="section" id="programmation">
+    <section class="section-programmation" id="programmation">
       <div class="conteneur">
-        <div class="section-entete">
-          <h2>{e(prog['titre'])}</h2>
-          <p>{e(prog['sous_titre'])}</p>
-        </div>
+        <h2>{e(prog['titre'])}</h2>
+        <hr class="programmation-separateur">
         <div class="grille-programmation">
 {cartes_prog}
         </div>
       </div>
     </section>
 
-    <section class="section section-alternee" id="specifications">
+    <section class="section-specifications" id="specifications">
       <div class="conteneur">
-        <div class="section-entete">
+        <div class="specs-entete">
           <h2>{e(specs['titre'])}</h2>
-          <p>{e(specs['sous_titre'])}</p>
+          <a class="bouton-steami bouton-blanc" {attributs_lien(specs['bouton_wiki']['lien'])}>{e(specs['bouton_wiki']['libelle'])}</a>
         </div>
         <div class="specs-cadre">
           <table class="specs-tableau">
@@ -431,15 +369,12 @@ def rendre_accueil(data: dict) -> str:
             </tbody>
           </table>
         </div>
-        <div class="specs-pied">
-          <a class="bouton bouton-primaire" {attributs_lien(specs['bouton_wiki']['lien'])}>{e(specs['bouton_wiki']['libelle'])}</a>
-        </div>
       </div>
     </section>
 
-    <section class="section" id="projets">
+    <section class="section-projets" id="projets">
       <div class="conteneur">
-        <div class="section-entete">
+        <div class="projets-entete">
           <h2>{e(projets['titre'])}</h2>
           <p>{e(projets['sous_titre'])}</p>
         </div>
@@ -449,17 +384,15 @@ def rendre_accueil(data: dict) -> str:
       </div>
     </section>
 
-    <section class="section" id="tester">
-      <div class="conteneur">
-        <div class="bandeau-tester">
-          <div class="bandeau-tester-texte">
-            <h2>{e(tester['titre'])}</h2>
-            <p>{e(tester['texte'])}</p>
-          </div>
-          <div class="bandeau-tester-actions">
-            <a class="bouton bouton-accent" href="mailto:{e(tester['email'])}">{e(tester['libelle_bouton'])}</a>
-            <span class="bandeau-email">{e(tester['email'])}</span>
-          </div>
+    <section class="section-tester" id="tester">
+      <div class="conteneur tester-grille">
+        <div class="tester-texte">
+          <h2>{e(tester['titre'])}</h2>
+          <p>{e(tester['texte'])}</p>
+          <p class="tester-contact">{e(tester['libelle_contact'])} &rarr; <a href="mailto:{e(tester['email'])}">{e(tester['email'])}</a></p>
+        </div>
+        <div class="tester-visuel">
+          <img src="{e(tester['illustration'])}" alt="{e(tester['illustration_alt'])}" loading="lazy">
         </div>
       </div>
     </section>"""
