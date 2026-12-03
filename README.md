@@ -10,7 +10,8 @@ Site vitrine purement statique de la carte éducative **STeaMi**, hébergé sur 
 
 ```text
 data/contenu.json          ← Tous les textes, liens, spécifications et listes (à modifier en priorité)
-assets/css/style.css       ← Couleurs (:root), mise en page et transitions
+assets/css/style.css       ← Couleurs (:root), polices (@font-face), mise en page et transitions
+assets/fonts/              ← Polices auto-hébergées WOFF2 (Space Grotesk et Figtree, SIL OFL 1.1)
 assets/js/main.js          ← Interactivité légère (scrollspy, animations d'apparition, retour en haut, menu mobile)
 assets/img/                ← Photos de la carte et logos locaux (plateformes, partenaires, financeurs)
 scripts/build.py           ← Générateur statique (Python 3 stdlib uniquement)
