@@ -328,6 +328,7 @@ summary:focus-visible {
 .hero {
   background: var(--blanc);
   padding: clamp(2.5rem, 5vw, 4.25rem) 0 0;
+  overflow: hidden;
 }
 
 .hero-grille {
@@ -422,6 +423,7 @@ summary:focus-visible {
 .section-bonjour {
   background: var(--gris-bandeau);
   padding: clamp(2.5rem, 5vw, 3.75rem) 0 0;
+  overflow: hidden;
 }
 
 .bonjour-grille {
@@ -771,6 +773,7 @@ summary:focus-visible {
 .section-tester {
   background: var(--gris-bandeau);
   padding: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  overflow: hidden;
 }
 
 .tester-grille {
