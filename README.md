@@ -2,7 +2,7 @@
 
 Site vitrine purement statique de la carte éducative **STeaMi**, hébergé sur GitHub Pages d'organisation (`https://steamicc.github.io/` → `https://steami.cc`).
 
-- **Zéro JavaScript client**, **zéro dépendance externe**, **zéro cookie / traceur**.
+- **Zéro dépendance externe**, **zéro cookie / traceur**, interactivité légère en JavaScript natif (~2,5 Ko, dégradation gracieuse sans JS).
 - **Un seul fichier de contenu** ([`data/contenu.json`](data/contenu.json)) pour modifier tous les textes, liens, spécifications et projets, même directement depuis l'interface web de GitHub.
 - **Déploiement automatique** à chaque push sur `main` via GitHub Actions.
 
@@ -10,7 +10,8 @@ Site vitrine purement statique de la carte éducative **STeaMi**, hébergé sur 
 
 ```text
 data/contenu.json          ← Tous les textes, liens, spécifications et listes (à modifier en priorité)
-assets/css/style.css       ← Couleurs (:root) et mise en page
+assets/css/style.css       ← Couleurs (:root), mise en page et transitions
+assets/js/main.js          ← Interactivité légère (scrollspy, animations d'apparition, retour en haut, menu mobile)
 assets/img/                ← Photos de la carte et logos locaux (plateformes, partenaires, financeurs)
 scripts/build.py           ← Générateur statique (Python 3 stdlib uniquement)
 scripts/test_build.py      ← Tests de validation (structure JSON, images existantes, génération)

@@ -233,6 +233,7 @@ def rendre_layout(
   <meta name="twitter:title" content="{e(titre)}">
   <meta name="twitter:description" content="{e(description)}">
   <meta name="twitter:image" content="{e(og_image)}">{verif}
+  <script>document.documentElement.classList.add('js-prete');</script>
   <link rel="stylesheet" href="{e(prefixe)}assets/css/style.css">
 </head>
 <body id="haut">
@@ -242,6 +243,7 @@ def rendre_layout(
 {contenu_main}
   </main>
 {rendre_pied_de_page(data, prefixe)}
+  <script src="{e(prefixe)}assets/js/main.js" defer></script>
 </body>
 </html>
 """
@@ -266,7 +268,7 @@ def rendre_accueil(data: dict) -> str:
     )
     paragraphes_carte = "\n".join(f"          <p>{e(p)}</p>" for p in la_carte["paragraphes"])
     cartes_fonc = "\n".join(
-        f"""        <article class="carte-fonctionnalite">
+        f"""        <article class="carte-fonctionnalite" data-anim="float" style="--delai: {(i % 4) * 90}ms">
           <div class="vignette-encadree">
             <img src="{e(c['image'])}" alt="{e(c['image_alt'])}" loading="lazy">
           </div>
@@ -274,10 +276,10 @@ def rendre_accueil(data: dict) -> str:
           <p class="sous-titre">{e(c['sous_titre'])}</p>
           <p>{e(c['texte'])}</p>
         </article>"""
-        for c in fonc["cartes"]
+        for i, c in enumerate(fonc["cartes"])
     )
     cartes_prog = "\n".join(
-        f"""        <article class="colonne-environnement">
+        f"""        <article class="colonne-environnement" data-anim="float" style="--delai: {i * 110}ms">
           <h3>{e(env['titre'])}</h3>
           <div class="colonne-environnement-logo">
             <img src="{e(env['logo'])}" alt="{e(env['bouton'])}" loading="lazy">
@@ -285,7 +287,7 @@ def rendre_accueil(data: dict) -> str:
           <p>{e(env['description'])}</p>
           <a class="bouton-steami" {attributs_lien(env['lien'])}>{e(env['bouton'])}</a>
         </article>"""
-        for env in prog["environnements"]
+        for i, env in enumerate(prog["environnements"])
     )
     lignes_specs = "\n".join(
         f"""            <tr>
@@ -295,7 +297,7 @@ def rendre_accueil(data: dict) -> str:
         for ligne in specs["lignes"]
     )
     cartes_projets = "\n".join(
-        f"""        <article class="carte-projet">
+        f"""        <article class="carte-projet" data-anim="float" style="--delai: {i * 80}ms">
           <div class="projet-vignette">
             <img src="{e(pr['logo'])}" alt="{e(pr['nom'])}" loading="lazy">
           </div>
@@ -303,12 +305,12 @@ def rendre_accueil(data: dict) -> str:
           <p>{e(pr['description'])}</p>
           <a class="bouton-steami bouton-plein" {attributs_lien(pr['lien'])}>En savoir plus</a>
         </article>"""
-        for pr in projets["liste"]
+        for i, pr in enumerate(projets["liste"])
     )
 
     main = f"""    <section class="hero">
       <div class="conteneur hero-grille">
-        <div class="hero-texte">
+        <div class="hero-texte" data-anim="fade">
           <h1>{e(hero['titre'])}</h1>
           <p class="hero-slogan">
 {slogan_lignes}
@@ -318,7 +320,7 @@ def rendre_accueil(data: dict) -> str:
 {points_cles}
           </ul>
         </div>
-        <div class="hero-visuel">
+        <div class="hero-visuel" data-anim="float" style="--delai: 120ms">
           <img src="{e(hero['image'])}" alt="{e(hero['image_alt'])}">
         </div>
       </div>
@@ -326,10 +328,10 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-bonjour" id="la-carte">
       <div class="conteneur bonjour-grille">
-        <div class="bonjour-visuel">
+        <div class="bonjour-visuel" data-anim="float">
           <img src="{e(la_carte['illustration'])}" alt="{e(la_carte['illustration_alt'])}" loading="lazy">
         </div>
-        <div class="bonjour-texte">
+        <div class="bonjour-texte" data-anim="fade" style="--delai: 100ms">
           <h2>{e(la_carte['titre'])}</h2>
 {paragraphes_carte}
           <p class="bonjour-accroche">{e(la_carte['accroche'])}</p>
@@ -339,7 +341,7 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-fonctionnalites" id="fonctionnalites">
       <div class="conteneur">
-        <h2>{e(fonc['titre'])}</h2>
+        <h2 data-anim="fade">{e(fonc['titre'])}</h2>
         <div class="grille-fonctionnalites">
 {cartes_fonc}
         </div>
@@ -348,7 +350,7 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-programmation" id="programmation">
       <div class="conteneur">
-        <h2>{e(prog['titre'])}</h2>
+        <h2 data-anim="fade">{e(prog['titre'])}</h2>
         <hr class="programmation-separateur">
         <div class="grille-programmation">
 {cartes_prog}
@@ -358,11 +360,11 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-specifications" id="specifications">
       <div class="conteneur">
-        <div class="specs-entete">
+        <div class="specs-entete" data-anim="fade">
           <h2>{e(specs['titre'])}</h2>
           <a class="bouton-steami bouton-blanc" {attributs_lien(specs['bouton_wiki']['lien'])}>{e(specs['bouton_wiki']['libelle'])}</a>
         </div>
-        <div class="specs-cadre">
+        <div class="specs-cadre" data-anim="float" style="--delai: 80ms">
           <table class="specs-tableau">
             <tbody>
 {lignes_specs}
@@ -374,7 +376,7 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-projets" id="projets">
       <div class="conteneur">
-        <div class="projets-entete">
+        <div class="projets-entete" data-anim="fade">
           <h2>{e(projets['titre'])}</h2>
           <p>{e(projets['sous_titre'])}</p>
         </div>
@@ -386,12 +388,12 @@ def rendre_accueil(data: dict) -> str:
 
     <section class="section-tester" id="tester">
       <div class="conteneur tester-grille">
-        <div class="tester-texte">
+        <div class="tester-texte" data-anim="fade">
           <h2>{e(tester['titre'])}</h2>
           <p>{e(tester['texte'])}</p>
           <p class="tester-contact">{e(tester['libelle_contact'])} &rarr; <a href="mailto:{e(tester['email'])}">{e(tester['email'])}</a></p>
         </div>
-        <div class="tester-visuel">
+        <div class="tester-visuel" data-anim="float" style="--delai: 120ms">
           <img src="{e(tester['illustration'])}" alt="{e(tester['illustration_alt'])}" loading="lazy">
         </div>
       </div>
