@@ -1,0 +1,21 @@
+name: Vérification
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Tester et construire le site
+        run: |
+          python3 -m unittest discover -s scripts -v
+          python3 scripts/build.py

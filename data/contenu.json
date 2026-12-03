@@ -1,0 +1,304 @@
+{
+  "site": {
+    "nom": "STeaMi",
+    "titre": "STeaMi — Carte programmable pour la classe",
+    "description": "Découvrez STeaMi, une carte programmable conçue pour l'apprentissage de la programmation au collège et au lycée.",
+    "url": "https://steami.cc",
+    "slogan": "Code. Communicate. Create.",
+    "logo": "assets/img/logo-steami.png",
+    "favicon": "assets/img/favicon.ico",
+    "image_partage": "assets/img/steami-social-card.png",
+    "google_site_verification": "40mrqgIOK7B3a5spxCyJbO3J_qJzewDA8ArE30Wp3IM"
+  },
+  "navigation": {
+    "liens": [
+      { "libelle": "La carte", "lien": "#la-carte" },
+      { "libelle": "Fonctionnalités", "lien": "#fonctionnalites" },
+      { "libelle": "Programmation", "lien": "#programmation" },
+      { "libelle": "Spécifications", "lien": "#specifications" },
+      { "libelle": "Projets", "lien": "#projets" },
+      { "libelle": "Tester", "lien": "#tester" },
+      { "libelle": "Contact", "lien": "#contact" }
+    ],
+    "action": {
+      "libelle": "Wiki",
+      "lien": "https://wiki.steami.cc/"
+    }
+  },
+  "hero": {
+    "sur_titre": "Code. Communicate. Create.",
+    "titre": "STeaMi",
+    "sous_titre": "Une carte programmable pensée pour la classe, du collège au lycée.",
+    "pastilles": [
+      { "texte": "Capteurs intégrés", "accent": "jaune" },
+      { "texte": "Interopérable et ouverte", "accent": "vert" },
+      { "texte": "Blocs, Python et Arduino", "accent": "rose" }
+    ],
+    "actions": [
+      {
+        "libelle": "Explorer le Wiki",
+        "lien": "https://wiki.steami.cc/",
+        "style": "primaire"
+      },
+      {
+        "libelle": "Activités (Wiki@LAB)",
+        "lien": "https://wiki.labaixbidouille.com/projets/inovmicro-exao",
+        "style": "secondaire"
+      }
+    ],
+    "image": "assets/img/steami-render.png",
+    "image_alt": "Rendu 3D de la carte programmable STeaMi"
+  },
+  "la_carte": {
+    "titre": "Bonjour STeaMi !",
+    "paragraphes": [
+      "STeaMi est une carte programmable conçue pour l'apprentissage de la programmation au collège et au lycée. Avec ses capteurs intégrés, son écran et sa communication sans fil, elle est prête à l'emploi pour les projets en classe.",
+      "Adaptée dans sa forme et son utilisation pour des élèves de 10 à 18 ans, elle s'intègre dans les environnements éducatifs comme Vittascience, MicroPython et Arduino. Des blocs visuels au Python puis au C++, les élèves progressent à leur rythme.",
+      "STeaMi partage le même connecteur que la carte micro:bit : les robots, accessoires et modules existants restent interopérables avec la carte."
+    ],
+    "accroche": "Libérez votre créativité.",
+    "photos": [
+      {
+        "image": "assets/img/steami-v1c-front.png",
+        "alt": "Face avant de la carte STeaMi V1c avec écran rond couleur, boutons et connecteur edge",
+        "legende": "Face avant (V1c) : écran rond couleur, D-pad, boutons et LED RGB"
+      },
+      {
+        "image": "assets/img/steami-v1c-back.png",
+        "alt": "Face arrière de la carte STeaMi V1c avec batterie LiPo, USB-C et connecteurs Qwiic",
+        "legende": "Face arrière (V1c) : USB-C, connecteurs Qwiic, Jacdac et batterie LiPo"
+      }
+    ]
+  },
+  "fonctionnalites": {
+    "titre": "Fonctionnalités",
+    "sous_titre": "Tout est embarqué sur une seule carte pour expérimenter en classe ou sur le terrain.",
+    "cartes": [
+      {
+        "icone": "capteurs",
+        "accent": "jaune",
+        "titre": "Mesurez",
+        "sous_titre": "Capteurs intégrés",
+        "texte": "Distance, température, pression atmosphérique, humidité, mouvements, champ magnétique et son : l'essentiel est embarqué pour mener de vraies expériences."
+      },
+      {
+        "icone": "ecran",
+        "accent": "vert",
+        "titre": "Affichez",
+        "sous_titre": "Un écran pour un retour visuel immédiat",
+        "texte": "Affichez vos mesures en temps réel, dessinez des graphiques ou créez des jeux. L'écran rond couleur 240 × 240 (OLED 128 × 128 sur V1a/V1b) donne un retour direct sur le code."
+      },
+      {
+        "icone": "connecteurs",
+        "accent": "rose",
+        "titre": "Connectez",
+        "sous_titre": "Connecteurs micro:bit, Qwiic et Jacdac",
+        "texte": "Branchez les accessoires micro:bit existants et ajoutez des capteurs externes via Qwiic/STEMMA QT ou Jacdac. STeaMi s'intègre dans votre matériel."
+      },
+      {
+        "icone": "bluetooth",
+        "accent": "corail",
+        "titre": "Communiquez",
+        "sous_titre": "Bluetooth Low Energy intégré",
+        "texte": "Échangez des messages entre cartes, connectez-vous à un téléphone ou à un ordinateur pour des projets collaboratifs et des expériences en réseau."
+      },
+      {
+        "icone": "usb",
+        "accent": "jaune",
+        "titre": "Programmez",
+        "sous_titre": "Glissez-déposez ou lancez depuis le navigateur",
+        "texte": "La carte apparaît comme un disque USB (DAPLink) et se connecte aussi en WebUSB. Passez des blocs visuels à MicroPython puis au C++ Arduino selon le niveau."
+      },
+      {
+        "icone": "batterie",
+        "accent": "vert",
+        "titre": "Explorez en autonomie",
+        "sous_titre": "Batterie intégrée rechargeable par USB",
+        "texte": "Plus besoin de rester branché : la batterie LiPo 1600 mAh tient une journée complète pour expérimenter librement en classe ou sur le terrain."
+      },
+      {
+        "icone": "boutons",
+        "accent": "rose",
+        "titre": "Interagissez",
+        "sous_titre": "7 boutons pour piloter vos programmes",
+        "texte": "Un D-pad 4 directions, 2 boutons d'action (A et B) et un bouton Menu permettent de naviguer et piloter directement chaque création."
+      },
+      {
+        "icone": "son",
+        "accent": "corail",
+        "titre": "Jouez et illuminez",
+        "sous_titre": "Buzzer et LED RGB intégrés",
+        "texte": "Créez des alertes sonores, des instruments de musique ou des signaux lumineux colorés pour rendre chaque projet vivant et interactif."
+      }
+    ]
+  },
+  "programmation": {
+    "titre": "Programmer la carte STeaMi",
+    "sous_titre": "Trois environnements complémentaires pour accompagner la progression du collège au lycée.",
+    "environnements": [
+      {
+        "logo": "assets/img/plateformes/vittascience.png",
+        "titre": "En blocs",
+        "description": "Prise en main rapide dans le navigateur, idéale pour une première approche de la programmation.",
+        "bouton": "Ouvrir Vittascience",
+        "lien": "https://fr.vittascience.com/steami/"
+      },
+      {
+        "logo": "assets/img/plateformes/micropython.png",
+        "titre": "En Python",
+        "description": "Le langage de référence au lycée (SNT, NSI), avec un accès direct à tous les capteurs et périphériques.",
+        "bouton": "Guide MicroPython",
+        "lien": "https://wiki.steami.cc/docs/software/micropython/"
+      },
+      {
+        "logo": "assets/img/plateformes/arduino.png",
+        "titre": "Avec Arduino",
+        "description": "Pour aller plus loin en C++ dans la maîtrise du matériel, en local ou via GitHub Codespaces.",
+        "bouton": "Guide Arduino",
+        "lien": "https://wiki.steami.cc/docs/software/arduino/"
+      }
+    ]
+  },
+  "specifications": {
+    "titre": "Spécifications techniques",
+    "sous_titre": "Caractéristiques de la révision V1c (déployée) et différences avec les révisions V1a/V1b.",
+    "bouton_wiki": {
+      "libelle": "Consulter la fiche matérielle complète sur le Wiki",
+      "lien": "https://wiki.steami.cc/docs/hardware/revisions"
+    },
+    "lignes": [
+      { "cle": "Processeur", "valeur": "STM32WB55RG (ARM Cortex-M4 @ 64 MHz + coprocesseur radio)" },
+      { "cle": "Interface USB", "valeur": "STM32F103 sous DAPLink (disque USB, port série CDC, WebUSB / CMSIS-DAP)" },
+      { "cle": "Mémoire", "valeur": "1 Mo Flash, 256 Ko SRAM, 8 Mo de stockage flash externe (W25Q64)" },
+      { "cle": "Écran", "valeur": "TFT rond couleur 240 × 240 (GC9A01) sur V1c · OLED 128 × 128 monochrome (SSD1327) sur V1a/V1b" },
+      { "cle": "Capteurs (V1c)", "valeur": "VL53L1X (distance ToF), ISM330DLC (accéléromètre/gyroscope 6 axes), LIS2MDL (magnétomètre), BME280 (température, humidité, pression), IMP34DT05 (microphone PDM). Sur V1a/V1b : WSEN-PADS, WSEN-HIDS et APDS-9960 (lumière/couleur/gestes)." },
+      { "cle": "Boutons", "valeur": "7 boutons (D-pad 4 directions, A, B, Menu) + Reset" },
+      { "cle": "Son et lumière", "valeur": "Buzzer piézoélectrique, LED RGB, LED statut Bluetooth" },
+      { "cle": "Sans fil", "valeur": "Bluetooth Low Energy 5.2, OpenThread, ZigBee" },
+      { "cle": "Batterie", "valeur": "LiPo 3,7 V, 1600 mAh, jauge BQ27441, rechargeable en USB-C (micro-USB sur V1a/V1b)" },
+      { "cle": "Connecteurs", "valeur": "Connecteur edge micro:bit, 2× Qwiic/STEMMA QT (I²C), Jacdac, SPI, UART, GPIO, SWD" },
+      { "cle": "Programmation", "valeur": "MicroPython, Vittascience (blocs & Python), Arduino (C++ / STM32duino)" },
+      { "cle": "Format", "valeur": "< 100 × 60 mm · < 100 g · Conception matérielle open source (GPL v3)" }
+    ]
+  },
+  "projets": {
+    "titre": "Nos projets partenaires",
+    "sous_titre": "Découvrez des ressources pédagogiques et projets collaboratifs autour de la carte STeaMi.",
+    "liste": [
+      {
+        "logo": "assets/img/partenaires/lets-steam.png",
+        "nom": "Let's STEAM",
+        "description": "Formation des enseignants à la pensée computationnelle.",
+        "lien": "https://labaixbidouille.wixsite.com/erasmus-lets-steam?lang=fr"
+      },
+      {
+        "logo": "assets/img/partenaires/thedexterlab.png",
+        "nom": "TheDexterLab",
+        "description": "Protocoles et outils pour mener des expériences STEAM en classe.",
+        "lien": "https://thedexterlabwiki.notion.site/Bienvenue-dans-le-laboratoire-de-Dexter-0868f6e2f5e04ed4b60f9f451a2114fb"
+      },
+      {
+        "logo": "assets/img/partenaires/magnetics.png",
+        "nom": "magnetics",
+        "description": "Bluetooth mesh pour l'interopérabilité entre cartes et plateformes.",
+        "lien": "https://labaixbidouille.wixsite.com/magnetics"
+      },
+      {
+        "logo": "assets/img/partenaires/steamcity.png",
+        "nom": "SteamCity",
+        "description": "Expérimentation citoyenne STEAM pour le déploiement de villes et territoires apprenants.",
+        "lien": "http://www.steamcity.eu"
+      },
+      {
+        "logo": "assets/img/partenaires/robots-meet-arts.png",
+        "nom": "Robots Meet Arts",
+        "description": "Robotique et programmation au service des arts et humanités à l'école primaire.",
+        "lien": "https://robots-meet-arts.eu/"
+      }
+    ]
+  },
+  "tester": {
+    "titre": "Équipez votre classe",
+    "texte": "STeaMi est déployée dans le cadre de programmes d'expérimentation pédagogique. Vous souhaitez l'utiliser avec vos élèves ou en savoir plus ? Contactez l'équipe du L.A.B.",
+    "email": "contact@labaixbidouille.fr",
+    "libelle_bouton": "Nous contacter"
+  },
+  "pied_de_page": {
+    "contact_titre": "Contact",
+    "contact_intro": "Demandes générales et informations :",
+    "email": "contact@labaixbidouille.fr",
+    "financement": "Développée avec le soutien des programmes I-NOVMICRO #1 (PIA3) et I-NOVMICRO #2 (France 2030 — AMI Compétences et Métiers d'Avenir, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud).",
+    "financeurs": [
+      {
+        "logo": "assets/img/financeurs/france-2030.png",
+        "alt": "France 2030"
+      },
+      {
+        "logo": "assets/img/financeurs/banque-des-territoires-caisse-des-depots.png",
+        "alt": "Banque des Territoires — Caisse des Dépôts"
+      },
+      {
+        "logo": "assets/img/financeurs/region-sud.png",
+        "alt": "Région Sud"
+      },
+      {
+        "logo": "assets/img/financeurs/campus-excellence-industrie-du-futur.png",
+        "alt": "Campus d'Excellence Industrie du Futur"
+      }
+    ],
+    "documentation_titre": "Documentation et liens",
+    "liens": [
+      { "libelle": "Wiki technique", "lien": "https://wiki.steami.cc/" },
+      { "libelle": "Activités STeaMi (Wiki@LAB)", "lien": "https://wiki.labaixbidouille.com/projets/inovmicro-exao" },
+      { "libelle": "GitHub steamicc", "lien": "https://github.com/steamicc" },
+      { "libelle": "Conception matérielle (open source)", "lien": "https://github.com/steamicc/steami-reference-design" },
+      { "libelle": "Projet I-Novmicro", "lien": "https://campus-industriefutur-sud.com/i-novmicro/" },
+      { "libelle": "Campus Industries du futur Sud", "lien": "https://campus-industriefutur-sud.com/" }
+    ],
+    "copyright": "© 2022–2026 L.A.B — Laboratoire d'Aix-périmentation et de Bidouille"
+  },
+  "confidentialite": {
+    "titre": "Politique de confidentialité",
+    "description": "Politique de confidentialité du site steami.cc, édité par le Laboratoire d'Aix-périmentation et de Bidouille (L.A.B).",
+    "sections": [
+      {
+        "titre": "Qui sommes-nous ?",
+        "paragraphes": [
+          "Le Laboratoire d'Aix-périmentation et de Bidouille (L.A.B) édite le site steami.cc. Pour toute question relative à vos données personnelles, vous pouvez nous écrire à contact@labaixbidouille.com."
+        ]
+      },
+      {
+        "titre": "Données collectées",
+        "paragraphes": [
+          "Ce site est un site purement statique hébergé sur GitHub Pages. Il ne comporte ni formulaire intégré, ni outil de suivi publicitaire ou analytique.",
+          "Les seules données personnelles susceptibles d'être traitées sont celles que vous choisissez de nous transmettre directement par courrier électronique (demandes de renseignements ou de participation au programme d'expérimentation)."
+        ]
+      },
+      {
+        "titre": "Cookies et traceurs",
+        "paragraphes": [
+          "Le site steami.cc ne dépose aucun cookie de suivi, d'analyse ou publicitaire, et ne charge aucune ressource tierce de pistage."
+        ]
+      },
+      {
+        "titre": "Protection des données",
+        "paragraphes": [
+          "Les échanges par courrier électronique sont traités exclusivement pour répondre à vos demandes. Lorsque des prestataires techniques interviennent, des garanties conformes au RGPD s'appliquent."
+        ]
+      },
+      {
+        "titre": "Vos droits (RGPD)",
+        "paragraphes": [
+          "Conformément au Règlement général sur la protection des données, vous disposez à tout moment des droits suivants : accès (art. 15), rectification (art. 16), effacement (art. 17), limitation du traitement (art. 18), portabilité (art. 20), opposition (art. 21), retrait du consentement (art. 7.3) et réclamation auprès de la CNIL (art. 77).",
+          "Pour exercer vos droits, contactez-nous à contact@labaixbidouille.com."
+        ]
+      },
+      {
+        "titre": "Modifications",
+        "paragraphes": [
+          "En cas d'évolution de cette politique de confidentialité, les mises à jour seront publiées directement sur cette page."
+        ]
+      }
+    ]
+  }
+}
