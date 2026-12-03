@@ -98,12 +98,18 @@ summary:focus-visible {
   font-weight: 700;
   font-size: 0.92rem;
   text-decoration: none;
-  transition: background-color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.25s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .bouton-steami:hover {
   background: var(--jaune-survol);
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--noir);
+}
+
+.bouton-steami:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
 .bouton-blanc {
@@ -127,6 +133,11 @@ summary:focus-visible {
   background: var(--blanc);
   border-top: 6px solid var(--noir);
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.25s ease;
+}
+
+.entete--defilee {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.09);
 }
 
 .entete-interieur {
@@ -172,11 +183,17 @@ summary:focus-visible {
   font-size: 0.92rem;
   font-weight: 400;
   border-radius: 3px;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
-.nav-liens a:hover {
+.nav-liens a:hover,
+.nav-liens a.nav-actif {
   background: var(--jaune);
+  color: var(--noir);
+}
+
+.nav-liens a.nav-actif {
+  font-weight: 600;
 }
 
 /* Menu mobile sans JavaScript */
@@ -409,12 +426,23 @@ summary:focus-visible {
   background: var(--blanc);
   aspect-ratio: 452 / 414;
   margin-bottom: 1.25rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .vignette-encadree img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.carte-fonctionnalite:hover .vignette-encadree {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--noir);
+}
+
+.carte-fonctionnalite:hover .vignette-encadree img {
+  transform: scale(1.04);
 }
 
 .carte-fonctionnalite h3 {
@@ -499,6 +527,11 @@ summary:focus-visible {
   max-height: 86px;
   width: auto;
   object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.colonne-environnement:hover .colonne-environnement-logo img {
+  transform: scale(1.06);
 }
 
 .colonne-environnement p {
@@ -552,6 +585,11 @@ summary:focus-visible {
 
 .specs-tableau tr {
   border-bottom: 1px solid var(--bordure-tableau);
+  transition: background-color 0.2s ease;
+}
+
+.specs-tableau tbody tr:hover {
+  background: #fff9e6;
 }
 
 .specs-tableau th,
@@ -618,6 +656,7 @@ summary:focus-visible {
   aspect-ratio: 1 / 1;
   background: var(--blanc);
   margin-bottom: 1.15rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .projet-vignette img {
@@ -625,6 +664,16 @@ summary:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform 0.35s ease;
+}
+
+.carte-projet:hover .projet-vignette {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--noir);
+}
+
+.carte-projet:hover .projet-vignette img {
+  transform: scale(1.05);
 }
 
 .carte-projet h3 {
@@ -818,14 +867,14 @@ summary:focus-visible {
   margin-left: 0.35rem;
 }
 
-/* Bouton flottant retour en haut (sans JS) */
+/* Bouton flottant retour en haut (apparition progressive au défilement) */
 .retour-haut {
   position: fixed;
   right: 1.25rem;
   bottom: 1.25rem;
   z-index: 90;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -834,6 +883,23 @@ summary:focus-visible {
   border-radius: 4px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
   text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+}
+
+.js-prete .retour-haut {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.js-prete .retour-haut.est-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.retour-haut:hover {
+  border-color: var(--noir);
 }
 
 .retour-haut-carre {
@@ -847,10 +913,34 @@ summary:focus-visible {
   border-radius: 2px;
   font-size: 0.75rem;
   line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .retour-haut:hover .retour-haut-carre {
   background: var(--jaune-survol);
+  transform: scale(1.08);
+}
+
+/* --- Animations d'apparition au défilement (dégradation gracieuse sans JS) --- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-prete [data-anim='fade'] {
+    opacity: 0;
+    transition: opacity 0.85s cubic-bezier(0.445, 0.05, 0.55, 0.95) var(--delai, 0ms);
+  }
+
+  .js-prete [data-anim='float'] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delai, 0ms),
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delai, 0ms);
+  }
+
+  .js-prete [data-anim].visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* --- Page texte (Politique de confidentialité) --- */
