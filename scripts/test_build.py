@@ -54,6 +54,8 @@ class TestBuildSite(unittest.TestCase):
                 self.assertEqual((dist / "CNAME").read_text(encoding="utf-8").strip(), "steami.cc")
             self.assertTrue((dist / ".nojekyll").is_file())
             self.assertTrue((dist / "assets" / "css" / "style.css").is_file())
+            self.assertTrue((dist / "assets" / "fonts" / "space-grotesk-latin.woff2").is_file())
+            self.assertTrue((dist / "assets" / "fonts" / "figtree-latin.woff2").is_file())
             self.assertTrue((dist / "assets" / "js" / "main.js").is_file())
             self.assertIn('assets/js/main.js', index)
             self.assertIn('data-anim="float"', index)
