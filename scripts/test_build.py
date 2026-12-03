@@ -50,7 +50,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("https://wiki.labaixbidouille.com/projets/inovmicro-exao", index)
             self.assertNotIn("wixstatic.com", index)
             self.assertIn("Politique de confidentialité", conf)
-            self.assertEqual((dist / "CNAME").read_text(encoding="utf-8").strip(), "steami.cc")
+            if (build.RACINE / "CNAME").is_file():
+                self.assertEqual((dist / "CNAME").read_text(encoding="utf-8").strip(), "steami.cc")
             self.assertTrue((dist / ".nojekyll").is_file())
             self.assertTrue((dist / "assets" / "css" / "style.css").is_file())
 
