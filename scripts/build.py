@@ -268,7 +268,7 @@ def rendre_accueil(data: dict) -> str:
     )
     paragraphes_carte = "\n".join(f"          <p>{e(p)}</p>" for p in la_carte["paragraphes"])
     cartes_fonc = "\n".join(
-        f"""        <article class="carte-fonctionnalite" data-anim="float" style="--delai: {(i % 4) * 90}ms">
+        f"""        <article class="carte-fonctionnalite" data-anim="float" style="--delai: {(i % 4) * 140}ms">
           <div class="vignette-encadree">
             <img src="{e(c['image'])}" alt="{e(c['image_alt'])}" loading="lazy">
           </div>
@@ -279,7 +279,7 @@ def rendre_accueil(data: dict) -> str:
         for i, c in enumerate(fonc["cartes"])
     )
     cartes_prog = "\n".join(
-        f"""        <article class="colonne-environnement" data-anim="float" style="--delai: {i * 110}ms">
+        f"""        <article class="colonne-environnement" data-anim="float" style="--delai: {i * 160}ms">
           <h3>{e(env['titre'])}</h3>
           <div class="colonne-environnement-logo">
             <img src="{e(env['logo'])}" alt="{e(env['bouton'])}" loading="lazy">
@@ -297,7 +297,7 @@ def rendre_accueil(data: dict) -> str:
         for ligne in specs["lignes"]
     )
     cartes_projets = "\n".join(
-        f"""        <article class="carte-projet" data-anim="float" style="--delai: {i * 80}ms">
+        f"""        <article class="carte-projet" data-anim="float" style="--delai: {i * 120}ms">
           <div class="projet-vignette">
             <img src="{e(pr['logo'])}" alt="{e(pr['nom'])}" loading="lazy">
           </div>

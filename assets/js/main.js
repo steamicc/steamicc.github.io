@@ -31,7 +31,7 @@
 
     elementsAnimes.forEach((el) => observateur.observe(el));
 
-    // Filet de sécurité : les éléments déjà dans ou au-dessus du viewport sont révélés immédiatement
+    // Laisser une image peinte avant de révéler le haut de page pour jouer la transition douce
     const revelerVisibles = () => {
       const limite = window.innerHeight * 0.96;
       elementsAnimes.forEach((el) => {
@@ -41,7 +41,7 @@
         }
       });
     };
-    revelerVisibles();
+    window.requestAnimationFrame(() => window.requestAnimationFrame(revelerVisibles));
   }
 
   // 2. Scrollspy dans la navigation + ombre d'en-tête + bouton retour en haut
