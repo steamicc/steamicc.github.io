@@ -85,6 +85,12 @@
   --largeur-max: 1120px;
   --rayon: 8px;
   --rayon-bouton: 5px;
+
+  /* Vitesses des animations (modifiables ici en un seul endroit) */
+  --duree-fade: 1.2s;
+  --duree-float: 1.2s;
+  --duree-survol: 0.4s;
+  --courbe-anim: cubic-bezier(0.445, 0.05, 0.55, 0.95);
 }
 
 *,
@@ -163,7 +169,10 @@ summary:focus-visible {
   font-weight: 700;
   font-size: 0.92rem;
   text-decoration: none;
-  transition: background-color 0.25s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    background-color var(--duree-survol) ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .bouton-steami:hover {
@@ -248,7 +257,7 @@ summary:focus-visible {
   font-size: 0.92rem;
   font-weight: 400;
   border-radius: 3px;
-  transition: background-color 0.25s ease, color 0.2s ease;
+  transition: background-color var(--duree-survol) ease, color 0.3s ease;
 }
 
 .nav-liens a:hover,
@@ -491,14 +500,14 @@ summary:focus-visible {
   background: var(--blanc);
   aspect-ratio: 452 / 414;
   margin-bottom: 1.25rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .vignette-encadree img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  transition: transform 0.55s ease;
 }
 
 .carte-fonctionnalite:hover .vignette-encadree {
@@ -592,7 +601,7 @@ summary:focus-visible {
   max-height: 86px;
   width: auto;
   object-fit: contain;
-  transition: transform 0.25s ease;
+  transition: transform 0.4s ease;
 }
 
 .colonne-environnement:hover .colonne-environnement-logo img {
@@ -721,7 +730,7 @@ summary:focus-visible {
   aspect-ratio: 1 / 1;
   background: var(--blanc);
   margin-bottom: 1.15rem;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .projet-vignette img {
@@ -729,7 +738,7 @@ summary:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.35s ease;
+  transition: transform 0.55s ease;
 }
 
 .carte-projet:hover .projet-vignette {
@@ -948,7 +957,10 @@ summary:focus-visible {
   border-radius: 4px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
   text-decoration: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+  transition:
+    opacity var(--duree-survol) ease,
+    transform var(--duree-survol) ease,
+    border-color 0.3s ease;
 }
 
 .js-prete .retour-haut {
@@ -991,15 +1003,15 @@ summary:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   .js-prete [data-anim='fade'] {
     opacity: 0;
-    transition: opacity 0.85s cubic-bezier(0.445, 0.05, 0.55, 0.95) var(--delai, 0ms);
+    transition: opacity var(--duree-fade) var(--courbe-anim) var(--delai, 0ms);
   }
 
   .js-prete [data-anim='float'] {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
     transition:
-      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delai, 0ms),
-      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delai, 0ms);
+      opacity var(--duree-float) var(--courbe-anim) var(--delai, 0ms),
+      transform var(--duree-float) var(--courbe-anim) var(--delai, 0ms);
   }
 
   .js-prete [data-anim].visible {
