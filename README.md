@@ -1,4 +1,4 @@
-# steami.cc — Site vitrine STeaMi
+# Site vitrine STeaMi
 
 Site vitrine purement statique de la carte éducative **STeaMi**, hébergé sur GitHub Pages d'organisation (`https://steamicc.github.io/` → `https://steami.cc`).
 
