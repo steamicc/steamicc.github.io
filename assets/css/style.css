@@ -924,6 +924,17 @@ summary:focus-visible {
   border-radius: var(--rayon);
 }
 
+.financeurs-bandeau a {
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.financeurs-bandeau a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
 .financeurs-bandeau img {
   height: 38px;
   width: auto;

@@ -30,7 +30,7 @@
     "slogan_lignes": ["Code.", "Communicate.", "Create."],
     "sous_titre": "Une carte programmable pensée pour la classe",
     "points_cles": [
-      { "icone": "capteurs", "texte": "7 capteurs intégrés" },
+      { "icone": "capteurs", "texte": "5 capteurs (7 grandeurs)" },
       { "icone": "ouvert", "texte": "Interopérable et ouverte" },
       { "icone": "multi", "texte": "Multi-environnements" }
     ],
@@ -63,7 +63,7 @@
         "image_alt": "Afficher des mesures et graphiques à l'écran",
         "titre": "Affichez",
         "sous_titre": "Un écran pour un retour visuel immédiat",
-        "texte": "Affichez vos mesures en temps réel, dessinez des graphiques, créez des petits jeux. L'écran rond couleur 240 × 240 (OLED 128 × 128 sur V1a/V1b) donne aux élèves un retour direct sur leur code."
+        "texte": "Affichez vos mesures en temps réel, dessinez des graphiques, créez des petits jeux. L'écran rond couleur 240 × 240 donne aux élèves un retour direct sur leur code."
       },
       {
         "image": "assets/img/fonctionnalites/connectez.jpg",
@@ -83,8 +83,8 @@
         "image": "assets/img/fonctionnalites/programmez.jpg",
         "image_alt": "Programmer en glisser-déposer ou depuis le navigateur",
         "titre": "Programmez",
-        "sous_titre": "Glissez-déposez, c'est programmé",
-        "texte": "La carte apparaît comme une clé USB. Glissez votre programme, c'est parti. Programmez en Python, par blocs ou en C++ Arduino selon le niveau des élèves."
+        "sous_titre": "Depuis le navigateur ou par glisser-déposer",
+        "texte": "Branchez la carte en USB : programmez directement depuis le navigateur ou par simple glisser-déposer. Blocs visuels, Python ou Arduino C++ selon le niveau des élèves."
       },
       {
         "image": "assets/img/fonctionnalites/autonomie.jpg",
@@ -144,16 +144,16 @@
     "lignes": [
       { "cle": "Processeur", "valeur": "ARM Cortex-M4 @ 64 MHz (STM32WB55RG) + STM32F103 (DAPLink USB)" },
       { "cle": "Mémoire", "valeur": "1 Mo Flash, 256 Ko RAM, 8 Mo stockage flash externe (W25Q64)" },
-      { "cle": "Écran", "valeur": "TFT rond couleur 240 × 240 (GC9A01) sur V1c · OLED 128 × 128 monochrome (SSD1327) sur V1a/V1b" },
-      { "cle": "Capteurs", "valeur": "VL53L1X (distance ToF), ISM330DLC (accéléromètre/gyroscope 6 axes), LIS2MDL (magnétomètre), BME280 (température, humidité, pression sur V1c), IMP34DT05 (microphone PDM). Sur V1a/V1b : WSEN-PADS, WSEN-HIDS et APDS-9960 (lumière/couleur/gestes)." },
+      { "cle": "Écran", "valeur": "TFT rond couleur 240 × 240 (GC9A01)" },
+      { "cle": "Capteurs", "valeur": "VL53L1X (distance ToF), ISM330DLC (accéléromètre/gyroscope 6 axes), LIS2MDL (magnétomètre), BME280 (température, humidité, pression), IMP34DT05 (microphone PDM)" },
       { "cle": "Boutons", "valeur": "7 boutons (D-pad, A, B, Menu) + Reset" },
       { "cle": "Son et lumière", "valeur": "Buzzer, LED RGB" },
       { "cle": "Sans fil", "valeur": "BLE 5.2, OpenThread, ZigBee" },
-      { "cle": "Batterie", "valeur": "LiPo 3,7 V, 1600 mAh, rechargeable USB-C (micro-USB sur V1a/V1b ; ~1 journée en usage normal, 5-10 jours en basse consommation)" },
-      { "cle": "Connecteurs", "valeur": "Edge micro:bit, Qwiic/STEMMA QT (I²C), Jacdac, SPI, UART, GPIO" },
+      { "cle": "Batterie", "valeur": "LiPo 3,7 V, 1600 mAh, rechargeable USB-C (~1 journée en usage normal, 5-10 jours en basse consommation)" },
+      { "cle": "Connecteurs", "valeur": "Edge micro:bit, 2× Qwiic/STEMMA QT (I²C), 2× Jacdac, SPI, UART, GPIO" },
       { "cle": "Programmation", "valeur": "MicroPython, Vittascience (blocs), Arduino (C++)" },
-      { "cle": "Dimensions", "valeur": "< 100 × 60 mm" },
-      { "cle": "Poids", "valeur": "< 100 g" }
+      { "cle": "Dimensions", "valeur": "~91,7 × 61,1 mm" },
+      { "cle": "Poids", "valeur": "≤ 100 g" }
     ]
   },
   "projets": {
@@ -194,33 +194,37 @@
   },
   "tester": {
     "titre": "Équipez votre classe",
-    "texte": "STeaMi est actuellement en phase de test. Vous souhaitez l'utiliser avec vos élèves ? Contactez-nous pour participer au programme d'expérimentation.",
+    "texte": "STeaMi est déployée dans le cadre d'expérimentations pédagogiques. Vous souhaitez l'utiliser avec vos élèves ? Contactez-nous pour participer au programme.",
     "libelle_contact": "Nous contacter",
-    "email": "contact@labaixbidouille.fr",
+    "email": "contact@labaixbidouille.com",
     "illustration": "assets/img/illustrations/equipez-classe.png",
     "illustration_alt": "Illustration d'une enseignante menant une expérience scientifique"
   },
   "pied_de_page": {
     "contact_titre": "Contact",
     "contact_intro": "Demandes générales et informations :",
-    "email": "contact@labaixbidouille.fr",
+    "email": "contact@labaixbidouille.com",
     "financement": "Développée avec le soutien des programmes I-NOVMICRO #1 (PIA3) et I-NOVMICRO #2 (France 2030 — AMI Compétences et Métiers d'Avenir, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud).",
     "financeurs": [
       {
         "logo": "assets/img/financeurs/france-2030.png",
-        "alt": "France 2030"
+        "alt": "France 2030",
+        "lien": "https://www.gouvernement.fr/france-2030"
       },
       {
         "logo": "assets/img/financeurs/banque-des-territoires-caisse-des-depots.png",
-        "alt": "Banque des Territoires — Caisse des Dépôts"
+        "alt": "Banque des Territoires — Caisse des Dépôts",
+        "lien": "https://www.banquedesterritoires.fr"
       },
       {
         "logo": "assets/img/financeurs/region-sud.png",
-        "alt": "Région Sud"
+        "alt": "Région Sud",
+        "lien": "https://www.maregionsud.fr"
       },
       {
         "logo": "assets/img/financeurs/campus-excellence-industrie-du-futur.png",
-        "alt": "Campus d'Excellence Industrie du Futur"
+        "alt": "Campus d'excellence Industrie du Futur Sud",
+        "lien": "https://campus-industriefutur-sud.com"
       }
     ],
     "documentation_titre": "Documentation",

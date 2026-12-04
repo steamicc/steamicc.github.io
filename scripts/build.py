@@ -155,10 +155,13 @@ def rendre_pied_de_page(data: dict, prefixe: str) -> str:
         f'          <li><a {attributs_lien(item["lien"])}>{e(item["libelle"])}</a></li>'
         for item in pied["liens"]
     )
-    financeurs = "\n".join(
-        f'        <img src="{e(prefixe + f["logo"])}" alt="{e(f["alt"])}" loading="lazy">'
-        for f in pied["financeurs"]
-    )
+    def rendre_financeur(f: dict) -> str:
+        img = f'<img src="{e(prefixe + f["logo"])}" alt="{e(f["alt"])}" loading="lazy">'
+        if f.get("lien"):
+            return f"        <a {attributs_lien(f['lien'])}>{img}</a>"
+        return f"        {img}"
+
+    financeurs = "\n".join(rendre_financeur(f) for f in pied["financeurs"])
 
     return f"""  <footer class="pied-de-page" id="contact">
     <div class="conteneur pied-corps">
