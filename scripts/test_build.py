@@ -46,6 +46,11 @@ class TestBuildSite(unittest.TestCase):
             conf = (dist / "confidentialite" / "index.html").read_text(encoding="utf-8")
 
             self.assertIn("STeaMi !", index)
+            self.assertIn("5 capteurs (7 grandeurs)", index)
+            self.assertIn("~91,7 × 61,1 mm", index)
+            self.assertIn("contact@labaixbidouille.com", index)
+            self.assertNotIn("contact@labaixbidouille.fr", index)
+            self.assertIn("https://www.gouvernement.fr/france-2030", index)
             self.assertIn("https://wiki.steami.cc/", index)
             self.assertIn("https://wiki.labaixbidouille.com/projets/inovmicro-exao", index)
             self.assertNotIn("wixstatic.com", index)
