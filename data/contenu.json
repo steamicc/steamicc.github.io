@@ -125,7 +125,7 @@
         "titre": "En Python",
         "description": "Le langage de référence au lycée (SNT, NSI), avec un accès direct aux capteurs et au matériel",
         "bouton": "MicroPython",
-        "lien": "https://wiki.steami.cc/docs/software/micropython/"
+        "lien": "https://python.steami.cc/"
       },
       {
         "logo": "assets/img/plateformes/arduino.png",
