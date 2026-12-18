@@ -5,7 +5,7 @@
     "description": "Découvrez STeaMi, une carte programmable conçue pour l'apprentissage de la programmation au collège et au lycée.",
     "url": "https://steami.cc",
     "slogan": "Code. Communicate. Create.",
-    "logo": "assets/img/logo-steami.png",
+    "logo": "assets/img/logo-steami.svg",
     "favicon": "assets/img/favicon.ico",
     "favicon_svg": "assets/img/favicon.svg",
     "image_partage": "assets/img/steami-social-card.png",
