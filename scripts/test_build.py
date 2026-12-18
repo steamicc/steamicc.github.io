@@ -25,6 +25,11 @@ class TestBuildSite(unittest.TestCase):
         erreurs = build.valider_contenu(copie)
         self.assertTrue(any("inexistante.png" in err for err in erreurs))
 
+    def test_favicon_svg_et_repli_ico(self) -> None:
+        html_out = build.rendre_accueil(self.data)
+        self.assertIn('href="assets/img/favicon.ico" sizes="32x32"', html_out)
+        self.assertIn('href="assets/img/favicon.svg" type="image/svg+xml"', html_out)
+
     def test_detecte_icone_inconnue(self) -> None:
         copie = copy.deepcopy(self.data)
         copie["hero"]["points_cles"][0]["icone"] = "inconnue"
