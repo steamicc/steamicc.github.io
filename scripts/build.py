@@ -85,6 +85,7 @@ def valider_contenu(data: dict, racine: Path = RACINE) -> list[str]:
     images_a_verifier = [
         data["site"]["logo"],
         data["site"]["favicon"],
+        data["site"]["favicon_svg"],
         data["site"]["image_partage"],
         data["hero"]["image"],
         data["la_carte"]["illustration"],
@@ -224,7 +225,8 @@ def rendre_layout(
   <title>{e(titre)}</title>
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{e(url_canonique)}">
-  <link rel="icon" href="{e(prefixe + site['favicon'])}">
+  <link rel="icon" href="{e(prefixe + site['favicon'])}" sizes="32x32">
+  <link rel="icon" href="{e(prefixe + site['favicon_svg'])}" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="{e(site['nom'])}">
