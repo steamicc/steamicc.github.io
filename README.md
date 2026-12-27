@@ -73,6 +73,10 @@ Pour effectuer la bascule :
 
 Le développement de ce projet a été financé dans le cadre du projet I-NOVMICRO #2.
 
+## Licence
+
+[GPL-3.0-or-later](LICENSE). Les polices Figtree et Space Grotesk gardent la licence SIL OFL ; les logos restent la propriété de leurs titulaires.
+
 > Opération soutenue par l'État dans le cadre de l'AMI Compétences et Métiers d'Avenir du Programme France 2030, opéré par la Caisse des Dépôts, avec le soutien de la Région Sud.
 
 <p>
