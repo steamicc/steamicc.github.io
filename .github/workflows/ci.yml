@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  verifier:
+  # Nom de job stable : c'est le check exigé par le ruleset de main.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
