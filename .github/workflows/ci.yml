@@ -9,7 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  # Noms de jobs stables : ce sont les checks exigés par le ruleset de main.
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -42,3 +41,18 @@ jobs:
 
       - name: Construire le site
         run: python3 scripts/build.py
+
+  # Vert si tous les autres jobs du workflow le sont. Check exigé : ne pas le renommer.
+  ci-ok:
+    name: ci-ok
+    needs: [lint, tests, build]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lire le résultat des autres jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
