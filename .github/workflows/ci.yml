@@ -9,7 +9,30 @@ permissions:
   contents: read
 
 jobs:
-  # Nom de job stable : c'est le check exigé par le ruleset de main.
+  # Noms de jobs stables : ce sont les checks exigés par le ruleset de main.
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Contrôler les workflows (actionlint 1.7.12)
+        run: >-
+          docker run --rm -v "$PWD:/repo:ro" -w /repo
+          rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+          -color -shellcheck= -pyflakes=
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tester les scripts
+        run: python3 -m unittest discover -s scripts -v
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -17,7 +40,5 @@ jobs:
       - name: Récupérer le dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Tester et construire le site
-        run: |
-          python3 -m unittest discover -s scripts -v
-          python3 scripts/build.py
+      - name: Construire le site
+        run: python3 scripts/build.py
